@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Energy Wallet &amp; Token Selector</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#dce1fb",
+                    "secondary-fixed": "#c9e6ff",
+                    "on-tertiary": "#1000a9",
+                    "on-secondary": "#00344d",
+                    "primary-fixed-dim": "#4edea3",
+                    "primary-container": "#10b981",
+                    "on-error": "#690005",
+                    "surface-container": "#191f31",
+                    "surface-bright": "#33394c",
+                    "surface-tint": "#4edea3",
+                    "surface-container-lowest": "#070d1f",
+                    "tertiary-fixed-dim": "#c0c1ff",
+                    "surface-variant": "#2e3447",
+                    "secondary-fixed-dim": "#89ceff",
+                    "on-primary": "#003824",
+                    "primary": "#4edea3",
+                    "tertiary-fixed": "#e1e0ff",
+                    "surface": "#0c1324",
+                    "on-primary-container": "#00422b",
+                    "inverse-on-surface": "#2a3043",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#2f2ebe",
+                    "on-secondary-fixed-variant": "#004c6e",
+                    "surface-container-low": "#151b2d",
+                    "on-surface-variant": "#bbcabf",
+                    "outline": "#86948a",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#006c49",
+                    "surface-container-high": "#23293c",
+                    "surface-dim": "#0c1324",
+                    "background": "#0c1324",
+                    "on-tertiary-fixed": "#07006c",
+                    "on-secondary-fixed": "#001e2f",
+                    "on-secondary-container": "#00344e",
+                    "on-background": "#dce1fb",
+                    "on-surface": "#dce1fb",
+                    "surface-container-highest": "#2e3447",
+                    "on-tertiary-container": "#1d17b2",
+                    "error": "#ffb4ab",
+                    "secondary": "#89ceff",
+                    "on-primary-fixed": "#002113",
+                    "on-primary-fixed-variant": "#005236",
+                    "primary-fixed": "#6ffbbe",
+                    "outline-variant": "#3c4a42",
+                    "tertiary": "#c0c1ff",
+                    "tertiary-container": "#9699ff",
+                    "secondary-container": "#00a2e6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "unit": "4px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "md": "16px",
+                    "container-margin": "20px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(46, 52, 71, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .glass-edge {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(78, 222, 163, 0.3);
+        }
+        .bg-glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.1;
+            z-index: 0;
+        }
+        /* Custom hide scrollbar */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen overflow-x-hidden relative selection:bg-primary/30 selection:text-primary">
+<!-- Background Atmospheric Glows -->
+<div class="bg-glow-orb bg-primary w-[300px] h-[300px] top-[-100px] left-[-100px]"></div>
+<div class="bg-glow-orb bg-secondary-container w-[400px] h-[400px] bottom-[-150px] right-[-150px]"></div>
+<!-- Top App Bar (Web & Mobile) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin h-16 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(78,222,163,0.1)]">
+<button class="p-2 text-on-surface hover:opacity-80 transition-opacity active:scale-95 duration-150 ease-in-out md:hidden flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+<!-- Desktop Nav Items -->
+<nav class="hidden md:flex items-center gap-6 ml-4">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary/80 transition-colors" href="#">Home</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary/80 transition-colors" href="#">Map</a>
+<a class="text-primary font-label-md text-label-md" href="#">Wallet</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary/80 transition-colors" href="#">Impact</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary/80 transition-colors" href="#">Support</a>
+</nav>
+<h1 class="font-display-lg text-headline-md md:text-headline-lg bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent absolute left-1/2 -translate-x-1/2">AeolusCharge</h1>
+<button class="w-8 h-8 rounded-full overflow-hidden hover:opacity-80 transition-opacity active:scale-95 duration-150 ease-in-out flex items-center justify-center bg-surface-container-high border border-white/10">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A close-up headshot of a young professional wearing modern, tech-wear clothing, illuminated by cool, cinematic rim lighting in a subtle teal and emerald hue. The background is a deeply blurred, sleek corporate environment, reinforcing the ultra-modern dark mode aesthetic. The image exudes confidence and perfectly aligns with a premium clean-tech app profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDi46KBGPryO-iLRFBlMI4tkcd_crGrPeBsNFhKdqOvOY0d3Nd9V0GSz2yE91nyouX3sAAfyM6sRKj6I74rMBIVxr0NIiI330AMZKLJtjG5gC8cSS7ZQC889P6AWRIEmOnWcznkOhvbadlbHdFZ1lvZaKMfK38d5wWmQ8SV_cKkrMIPwDazLWB1dWSuCVIC0g0n_YldbE4H4LruzDDr5-7-PRRQHtYt_hd31d7HWgX2ljnCMaF8jXZtRW-Ab1Z-KWpBEED9HibFmZ4"/>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="relative z-10 pt-[88px] pb-[100px] px-container-margin max-w-3xl mx-auto flex flex-col gap-xl">
+<!-- Wallet Balance Card -->
+<section class="glass-card rounded-xl p-lg relative overflow-hidden flex flex-col items-center justify-center text-center">
+<div class="glass-edge"></div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-unit">Current Balance</p>
+<div class="flex items-end gap-2 mb-md">
+<span class="font-display-lg text-display-lg text-on-surface tracking-tight">1,240</span>
+<span class="font-headline-md text-headline-md text-primary mb-1">e-kWh</span>
+</div>
+<div class="inline-flex items-center gap-xs px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">eco</span>
+                100% Wind Sourced
+            </div>
+</section>
+<!-- Top-up Tokens Section -->
+<section class="flex flex-col gap-md">
+<h2 class="font-headline-md text-headline-md-mobile md:text-headline-md text-on-surface">Buy Tokens</h2>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+<!-- Token Card 1 -->
+<button class="group glass-card rounded-xl p-md relative flex flex-col items-center text-center hover:bg-surface-variant/60 transition-all duration-300 border border-transparent hover:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent cursor-pointer active:scale-95">
+<div class="glass-edge group-hover:opacity-0 transition-opacity"></div>
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-md group-hover:neon-glow transition-shadow duration-300">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-unit">20k</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Credits</p>
+<div class="mt-4 w-full pt-3 border-t border-white/10 flex justify-between items-center">
+<span class="font-body-md text-body-md text-secondary-fixed">≈ 20 e-kWh</span>
+<span class="font-label-md text-label-md text-on-surface">$10.00</span>
+</div>
+</button>
+<!-- Token Card 2 (Popular/Highlighted) -->
+<button class="group glass-card rounded-xl p-md relative flex flex-col items-center text-center bg-primary/5 hover:bg-primary/10 transition-all duration-300 border border-primary/30 neon-glow focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer active:scale-95 transform sm:-translate-y-2">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-on-primary font-label-sm text-label-sm px-3 py-1 rounded-full shadow-lg">
+                        Best Value
+                    </div>
+<div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">electric_car</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-unit">50k</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Credits</p>
+<div class="mt-4 w-full pt-3 border-t border-white/10 flex justify-between items-center">
+<span class="font-body-md text-body-md text-secondary-fixed font-semibold">≈ 55 e-kWh</span>
+<span class="font-label-md text-label-md text-on-surface">$22.50</span>
+</div>
+</button>
+<!-- Token Card 3 -->
+<button class="group glass-card rounded-xl p-md relative flex flex-col items-center text-center hover:bg-surface-variant/60 transition-all duration-300 border border-transparent hover:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent cursor-pointer active:scale-95">
+<div class="glass-edge group-hover:opacity-0 transition-opacity"></div>
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-md group-hover:neon-glow transition-shadow duration-300">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">wind_power</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-unit">100k</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Credits</p>
+<div class="mt-4 w-full pt-3 border-t border-white/10 flex justify-between items-center">
+<span class="font-body-md text-body-md text-secondary-fixed">≈ 115 e-kWh</span>
+<span class="font-label-md text-label-md text-on-surface">$40.00</span>
+</div>
+</button>
+</div>
+</section>
+<!-- Custom Amount (Bento Grid Element) -->
+<section class="glass-card rounded-xl p-md relative flex flex-col sm:flex-row items-center justify-between gap-md border border-white/5">
+<div class="glass-edge"></div>
+<div class="flex-1 w-full flex flex-col">
+<label class="font-label-md text-label-md text-on-surface-variant mb-2" for="custom-amount">Custom Amount (Credits)</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant">edit</span>
+<input class="w-full bg-surface-container-low border border-white/10 rounded-lg py-3 pl-10 pr-4 text-on-surface font-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors placeholder:text-on-surface-variant/50" id="custom-amount" placeholder="Enter amount..." type="number"/>
+</div>
+<p class="font-label-sm text-label-sm text-secondary-fixed mt-2 pl-1">≈ <span id="custom-conversion">0</span> e-kWh</p>
+</div>
+<button class="w-full sm:w-auto px-6 py-3 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-fixed transition-colors active:scale-95 duration-150 flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(78,222,163,0.3)]">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+                Top Up
+            </button>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-surface-container/80 backdrop-blur-xl rounded-t-xl border-t border-white/5 shadow-[0_-4px_24px_rgba(0,0,0,0.4)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary/80 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary/80 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">distance</span>
+<span class="font-label-sm text-label-sm">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary drop-shadow-[0_0_8px_rgba(78,222,163,0.5)] transition-all duration-300 transform scale-110" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm">Wallet</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary/80 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">eco</span>
+<span class="font-label-sm text-label-sm">Impact</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary/80 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">support_agent</span>
+<span class="font-label-sm text-label-sm">Support</span>
+</a>
+</nav>
+<script>
+        // Simple conversion logic for custom input
+        const customInput = document.getElementById('custom-amount');
+        const conversionDisplay = document.getElementById('custom-conversion');
+        
+        customInput.addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value);
+            if (!isNaN(val)) {
+                // Example conversion rate: 1000 credits = ~1.1 e-kWh (with bonus scaling)
+                const conversion = (val / 1000) * 1.1;
+                conversionDisplay.textContent = conversion.toFixed(1);
+            } else {
+                conversionDisplay.textContent = '0';
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Active Charging Session - AeolusCharge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#dce1fb",
+                    "secondary-fixed": "#c9e6ff",
+                    "on-tertiary": "#1000a9",
+                    "on-secondary": "#00344d",
+                    "primary-fixed-dim": "#4edea3",
+                    "primary-container": "#10b981",
+                    "on-error": "#690005",
+                    "surface-container": "#191f31",
+                    "surface-bright": "#33394c",
+                    "surface-tint": "#4edea3",
+                    "surface-container-lowest": "#070d1f",
+                    "tertiary-fixed-dim": "#c0c1ff",
+                    "surface-variant": "#2e3447",
+                    "secondary-fixed-dim": "#89ceff",
+                    "on-primary": "#003824",
+                    "primary": "#4edea3",
+                    "tertiary-fixed": "#e1e0ff",
+                    "surface": "#0c1324",
+                    "on-primary-container": "#00422b",
+                    "inverse-on-surface": "#2a3043",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#2f2ebe",
+                    "on-secondary-fixed-variant": "#004c6e",
+                    "surface-container-low": "#151b2d",
+                    "on-surface-variant": "#bbcabf",
+                    "outline": "#86948a",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#006c49",
+                    "surface-container-high": "#23293c",
+                    "surface-dim": "#0c1324",
+                    "background": "#0c1324",
+                    "on-tertiary-fixed": "#07006c",
+                    "on-secondary-fixed": "#001e2f",
+                    "on-secondary-container": "#00344e",
+                    "on-background": "#dce1fb",
+                    "on-surface": "#dce1fb",
+                    "surface-container-highest": "#2e3447",
+                    "on-tertiary-container": "#1d17b2",
+                    "error": "#ffb4ab",
+                    "secondary": "#89ceff",
+                    "on-primary-fixed": "#002113",
+                    "on-primary-fixed-variant": "#005236",
+                    "primary-fixed": "#6ffbbe",
+                    "outline-variant": "#3c4a42",
+                    "tertiary": "#c0c1ff",
+                    "tertiary-container": "#9699ff",
+                    "secondary-container": "#00a2e6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "unit": "4px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "md": "16px",
+                    "container-margin": "20px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "label-sm": [
+                            "Inter"
+                    ],
+                    "headline-lg-mobile": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.02em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .pulse-glow {
+            animation: pulse-glow-animation 2s infinite alternate;
+        }
+
+        @keyframes pulse-glow-animation {
+            0% {
+                box-shadow: 0 0 10px rgba(78, 222, 163, 0.2);
+            }
+            100% {
+                box-shadow: 0 0 30px rgba(78, 222, 163, 0.6);
+            }
+        }
+
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #4edea3;
+            cursor: pointer;
+            margin-top: -10px;
+            box-shadow: 0 0 10px rgba(78, 222, 163, 0.5);
+        }
+        
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased relative overflow-x-hidden">
+<!-- Atmospheric Glassmorphism Background Elements -->
+<div class="fixed inset-0 z-[-1] pointer-events-none">
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[100px]"></div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin h-16 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(78,222,163,0.1)]">
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity flex items-center justify-center p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-extrabold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent tracking-tight">Active Session</h1>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-white/10">
+<img alt="User profile avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1NC8qefmt4uKBJ2kAuMldHghrlcPin8dmiC_ZfpiwubQFnVR0CgLpTffEXpjoOVEyoc93C2zPcoFMb_F0Nz_MPQkpBMhe0FhO_q_JDBzSa9PyT4YBq5S-UtMlmZCfTH1EehNip-go5P_ybCPLEhXxzKxbT-jQst6olihOOBDKUFiLsDRIGslNCt5o8LxUvpo-dWDMt5xEDul1KXpxArV4qSgUbO6muw687pnPv1nghSzhigXUKJJN_KUgxccCqRKTwiAjnyW4dCQ"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col items-center justify-center pt-24 pb-10 px-container-margin relative z-10 w-full max-w-lg mx-auto">
+<!-- Vehicle Status Pill -->
+<div class="bg-surface-container-high/80 backdrop-blur-md rounded-full px-4 py-2 flex items-center gap-2 mb-8 border border-white/5">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="bolt" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-md text-label-md text-on-surface">Charging Aeolus One</span>
+</div>
+<!-- Massive Circular Progress Indicator -->
+<div class="relative w-72 h-72 mb-12 flex items-center justify-center">
+<!-- Glow background -->
+<div class="absolute inset-0 rounded-full bg-primary/5 pulse-glow pointer-events-none"></div>
+<svg class="w-full h-full absolute inset-0 drop-shadow-[0_0_15px_rgba(78,222,163,0.3)]" viewbox="0 0 120 120">
+<!-- Background ring -->
+<circle cx="60" cy="60" fill="none" r="54" stroke="rgba(255,255,255,0.05)" stroke-width="8"></circle>
+<!-- Progress ring (78% charged) -->
+<circle class="progress-ring__circle" cx="60" cy="60" fill="none" r="54" stroke="#4edea3" stroke-dasharray="339.292" stroke-dashoffset="74.644" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<!-- Center Content -->
+<div class="flex flex-col items-center justify-center text-center z-10">
+<span class="font-display-lg text-display-lg text-primary tracking-tighter tabular-nums drop-shadow-[0_0_8px_rgba(78,222,163,0.5)]">78%</span>
+<span class="font-label-md text-label-md text-on-surface-variant mt-1">2h 15m remaining</span>
+</div>
+</div>
+<!-- Live Metrics Bento Grid -->
+<div class="grid grid-cols-2 gap-4 w-full mb-8">
+<!-- Energy Added -->
+<div class="bg-surface-container/60 backdrop-blur-xl rounded-xl p-md border border-white/5 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-white/15 to-transparent"></div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary text-lg" data-icon="speed">speed</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Energy Added</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tabular-nums">42.5</span>
+<span class="font-label-md text-label-md text-on-surface-variant">kWh</span>
+</div>
+<div class="mt-2 text-xs text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+                    +150 mi range
+                </div>
+</div>
+<!-- Current Cost -->
+<div class="bg-surface-container/60 backdrop-blur-xl rounded-xl p-md border border-white/5 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-white/15 to-transparent"></div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Current Cost</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tabular-nums">$14.20</span>
+</div>
+<div class="mt-2 text-xs text-secondary-fixed-dim flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="eco">eco</span>
+                    Wind powered
+                </div>
+</div>
+</div>
+<!-- Interactive Target Slider -->
+<div class="w-full bg-surface-container-low/80 backdrop-blur-xl rounded-xl p-md border border-white/5 mb-10">
+<div class="flex justify-between items-center mb-4">
+<span class="font-label-md text-label-md text-on-surface">Target Charge</span>
+<span class="font-headline-md text-headline-md text-primary" id="targetValue">90%</span>
+</div>
+<div class="relative pt-2 pb-4">
+<input class="w-full appearance-none bg-transparent" id="targetSlider" max="100" min="50" type="range" value="90"/>
+<div class="flex justify-between mt-2 px-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">50%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">80%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">100%</span>
+</div>
+</div>
+</div>
+<!-- Stop Action Button -->
+<button class="w-full py-4 rounded-xl bg-error/10 border border-error/30 text-error font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-error/20 transition-colors shadow-[0_0_15px_rgba(255,180,171,0.1)] active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="stop_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">stop_circle</span>
+            Remote Stop Charging
+        </button>
+</main>
+<script>
+        // Simple slider interaction update
+        const slider = document.getElementById('targetSlider');
+        const display = document.getElementById('targetValue');
+        
+        slider.addEventListener('input', function() {
+            display.textContent = this.value + '%';
+        });
+    </script>
+</body></html>

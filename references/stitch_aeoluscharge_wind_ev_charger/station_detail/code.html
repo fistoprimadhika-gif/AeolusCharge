@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Station Detail - AeolusCharge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#dce1fb",
+                        "secondary-fixed": "#c9e6ff",
+                        "on-tertiary": "#1000a9",
+                        "on-secondary": "#00344d",
+                        "primary-fixed-dim": "#4edea3",
+                        "primary-container": "#10b981",
+                        "on-error": "#690005",
+                        "surface-container": "#191f31",
+                        "surface-bright": "#33394c",
+                        "surface-tint": "#4edea3",
+                        "surface-container-lowest": "#070d1f",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "surface-variant": "#2e3447",
+                        "secondary-fixed-dim": "#89ceff",
+                        "on-primary": "#003824",
+                        "primary": "#4edea3",
+                        "tertiary-fixed": "#e1e0ff",
+                        "surface": "#0c1324",
+                        "on-primary-container": "#00422b",
+                        "inverse-on-surface": "#2a3043",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "surface-container-low": "#151b2d",
+                        "on-surface-variant": "#bbcabf",
+                        "outline": "#86948a",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#006c49",
+                        "surface-container-high": "#23293c",
+                        "surface-dim": "#0c1324",
+                        "background": "#0c1324",
+                        "on-tertiary-fixed": "#07006c",
+                        "on-secondary-fixed": "#001e2f",
+                        "on-secondary-container": "#00344e",
+                        "on-background": "#dce1fb",
+                        "on-surface": "#dce1fb",
+                        "surface-container-highest": "#2e3447",
+                        "on-tertiary-container": "#1d17b2",
+                        "error": "#ffb4ab",
+                        "secondary": "#89ceff",
+                        "on-primary-fixed": "#002113",
+                        "on-primary-fixed-variant": "#005236",
+                        "primary-fixed": "#6ffbbe",
+                        "outline-variant": "#3c4a42",
+                        "tertiary": "#c0c1ff",
+                        "tertiary-container": "#9699ff",
+                        "secondary-container": "#00a2e6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "unit": "4px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "container-margin": "20px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(12, 19, 36, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .emerald-glow {
+            box-shadow: 0 0 15px rgba(78, 222, 163, 0.3);
+        }
+        .slide-up {
+            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface h-screen w-screen overflow-hidden font-body-md relative">
+<!-- Background Map Mockup -->
+<div class="absolute inset-0 z-0 bg-surface-container-low overflow-hidden">
+<img alt="Map background" class="w-full h-full object-cover opacity-40 mix-blend-luminosity" data-alt="A stylized, dark mode digital map view from above, showing city streets in deep navy blue with glowing emerald green dots indicating charging station locations. The aesthetic is ultra-modern, clean tech, and slightly futuristic, like a high-end IoT dashboard map. Soft neon glows emanate from the active nodes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt1qZ29A4yzQ6YHbgeNeTHQYJQR_dgOT_kqJnsUAEFyoH5CsHqqApa_nAKkCGFt9gVOxg1gRcgkA9raVi3ThRKiF3LVGnK34iyqTHF11Jm1YiAGR3TuKSGgmVHS0m82IWey-ipX2s7jB1bFy9kRAqaJLGqDnuwRG5prsoqeZ7wprKoVzBBF2WVUG4POBVpuNADZ203_zQvnTRPjLxHGaymuCrPeRftAO4VmTqsKIyOaRHwN-r9XAp1vAERaz66PIoYK0Lp2PaqAoY"/>
+<!-- Fake Map Markers -->
+<div class="absolute top-1/4 left-1/3 w-12 h-12 flex items-center justify-center rounded-full bg-primary/20 emerald-glow">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">electric_bolt</span>
+</div>
+<div class="absolute top-1/2 right-1/4 w-12 h-12 flex items-center justify-center rounded-full bg-primary/20 emerald-glow">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">wind_power</span>
+</div>
+</div>
+<!-- Top App Bar (From JSON) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin h-16 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(78,222,163,0.1)]">
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 duration-150 ease-in-out p-sm">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-display-lg text-display-lg bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent text-xl font-bold tracking-tight">AeolusCharge</h1>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden border border-white/10 p-unit">
+<img alt="User profile avatar" class="w-full h-full object-cover rounded-full" data-alt="A high-contrast, professional profile portrait of a modern tech user, well-lit against a dark background, fitting the ultra-modern clean tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwhe61UwqPbn5SVLaZyxX2oBBOuMOG19tK7e6e5_EpMb9pvEEkjuFwI8PXOYPatpvR6tpEsc87v4BZVovxTBE1vdO_ekl5CBcvNIESG1RmtTS_og4LkWIMfCspmEaCce5D6Q2eGwsIU7NMceeBbdZd-GRfrr_E5Dtus7P4wzh-O9_0Uw87lCRapBSS_GEWPKhr6fL531UhnOga8OqZQIPn4Fdjuth8GH6cfyifVKjJ3LMWp7wuSMbut0Sx6qDnu2w9IWCqUGxJ3Ro"/>
+</div>
+</header>
+<!-- Bottom Sheet Container -->
+<div class="absolute bottom-0 left-0 w-full z-40 slide-up pt-xl px-md pb-md">
+<!-- Glass Sheet -->
+<div class="glass-panel w-full rounded-t-3xl max-w-2xl mx-auto flex flex-col p-lg gap-lg shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
+<!-- Drag Handle -->
+<div class="w-12 h-1 bg-on-surface-variant/30 rounded-full mx-auto mb-sm"></div>
+<!-- Header: Station Name & Status -->
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-xs">AeroHub Alpha</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                        Coastal Highway 1, Sector 4
+                    </p>
+</div>
+<div class="flex items-center gap-xs bg-primary/10 border border-primary/30 px-sm py-unit rounded-full">
+<span class="w-2 h-2 rounded-full bg-primary emerald-glow"></span>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Available</span>
+</div>
+</div>
+<!-- Bento Grid: Real-time Stats -->
+<div class="grid grid-cols-2 gap-md">
+<!-- Wind Speed Card -->
+<div class="bg-surface-container-high/50 border border-white/5 rounded-xl p-md flex flex-col justify-between">
+<div class="flex items-center gap-sm text-secondary-fixed mb-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">air</span>
+<span class="font-label-md text-label-md">Wind Speed</span>
+</div>
+<div class="flex items-baseline gap-xs">
+<span class="font-display-lg text-display-lg text-on-surface">42</span>
+<span class="font-body-md text-body-md text-on-surface-variant">km/h</span>
+</div>
+<p class="font-label-sm text-label-sm text-primary mt-xs">Optimal Generation</p>
+</div>
+<!-- Energy Output Card -->
+<div class="bg-surface-container-high/50 border border-white/5 rounded-xl p-md flex flex-col justify-between">
+<div class="flex items-center gap-sm text-primary-fixed mb-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-md text-label-md">Current Output</span>
+</div>
+<div class="flex items-baseline gap-xs">
+<span class="font-display-lg text-display-lg text-on-surface">150</span>
+<span class="font-body-md text-body-md text-on-surface-variant">kW</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full mt-sm overflow-hidden">
+<div class="bg-primary h-full rounded-full w-3/4 emerald-glow"></div>
+</div>
+</div>
+</div>
+<!-- Pricing & Booking -->
+<div class="flex items-center justify-between bg-surface-container-low border border-white/5 rounded-xl p-md mt-sm">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant block mb-xs">Current Rate (Wind Surge)</span>
+<div class="flex items-baseline gap-xs">
+<span class="font-headline-md text-headline-md text-primary">$0.12</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ kWh</span>
+</div>
+</div>
+<button class="bg-primary text-on-primary-container font-label-md text-label-md px-xl py-md rounded-lg flex items-center gap-sm emerald-glow hover:bg-primary/90 transition-colors active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">ev_station</span>
+                    Book Slot Now
+                </button>
+</div>
+<!-- Bottom spacing for nav bar if present in full app -->
+<div class="h-8"></div>
+</div>
+</div>
+<!-- Bottom Nav Bar (From JSON - Rendered but visually behind the sheet for context, usually hidden on desktop, shown on mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-30 flex justify-around items-center px-4 pb-6 pt-2 bg-surface-container/80 backdrop-blur-xl border-t border-white/5 shadow-[0_-4px_24px_rgba(0,0,0,0.4)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary/80" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary drop-shadow-[0_0_8px_rgba(78,222,163,0.5)] transition-all duration-300 transform scale-110" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="distance" style="font-variation-settings: 'FILL' 1;">distance</span>
+<span class="font-label-sm text-label-sm">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary/80" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm">Wallet</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary/80" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="eco">eco</span>
+<span class="font-label-sm text-label-sm">Impact</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary/80" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="support_agent">support_agent</span>
+<span class="font-label-sm text-label-sm">Support</span>
+</a>
+</nav>
+</body></html>
