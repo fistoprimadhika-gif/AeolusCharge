@@ -1,13 +1,22 @@
 'use client';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import AppShell from '@/components/AppShell';
 import GlassCard from '@/components/GlassCard';
 import StatusChip from '@/components/StatusChip';
-import { user, sessionHistory, stations, weeklyUsage, weeklyLabels } from '@/lib/data';
+import { user as defaultUser, sessionHistory, stations, weeklyUsage, weeklyLabels } from '@/lib/data';
 
 export default function HomePage() {
   const router = useRouter();
+  const [userName, setUserName] = useState(defaultUser.name);
   const maxUsage = Math.max(...weeklyUsage);
+
+  useEffect(() => {
+    const saved = localStorage.getItem('aerocharge_user');
+    if (saved) {
+      setUserName(JSON.parse(saved).name || defaultUser.name);
+    }
+  }, []);
 
   return (
     <AppShell>
@@ -16,10 +25,10 @@ export default function HomePage() {
         <div className="flex items-center justify-between animate-fade-in">
           <div>
             <p className="text-sm text-on-surface-variant">Welcome back,</p>
-            <h2 className="text-2xl font-semibold text-on-surface" style={{ letterSpacing: '-0.01em' }}>{user.name}</h2>
+            <h2 className="text-2xl font-semibold text-on-surface" style={{ letterSpacing: '-0.01em' }}>{userName}</h2>
           </div>
           <button onClick={() => router.push('/membership')} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-wind/10 border border-emerald-wind/20 text-xs font-semibold text-emerald-wind haptic-press">
-            🌿 {user.membership}
+            🌿 {defaultUser.membership}
           </button>
         </div>
 
@@ -35,7 +44,7 @@ export default function HomePage() {
               </svg>
             </div>
             <p className="text-4xl font-bold text-emerald-wind neon-text mt-2">
-              {user.balance.toLocaleString('id-ID')} <span className="text-lg font-medium">kWh</span>
+              {defaultUser.balance.toLocaleString('id-ID')} <span className="text-lg font-medium">kWh</span>
             </p>
             <p className="text-xs text-cyber-blue mt-1 flex items-center gap-1">
               <span>↑</span> +120 kWh this month from grid sharing

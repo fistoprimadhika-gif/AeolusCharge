@@ -1,9 +1,18 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 
 export default function TopBar({ showBack = false, title, leftContent, rightContent, showAvatar = true }) {
   const router = useRouter();
+  const [avatar, setAvatar] = useState('AR');
+
+  useEffect(() => {
+    const saved = localStorage.getItem('aerocharge_user');
+    if (saved) {
+      setAvatar(JSON.parse(saved).avatar || 'U');
+    }
+  }, []);
 
   return (
     <header className="fixed top-0 left-0 right-0 glass-topbar z-50">
@@ -44,7 +53,7 @@ export default function TopBar({ showBack = false, title, leftContent, rightCont
             rightContent
           ) : showAvatar ? (
             <button onClick={() => router.push('/profile')} className="w-8 h-8 rounded-full bg-surface-high flex items-center justify-center text-xs font-semibold text-emerald-wind border border-emerald-wind/30 haptic-press">
-              AR
+              {avatar}
             </button>
           ) : (
             <div className="w-8" />

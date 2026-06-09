@@ -10,6 +10,7 @@ export default function SignupPage() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [vehicleType, setVehicleType] = useState(null);
+  const [vehicleName, setVehicleName] = useState('');
 
   const handleSignup = (e) => {
     e.preventDefault();
@@ -17,6 +18,14 @@ export default function SignupPage() {
   };
 
   const handleContinue = () => {
+    const userData = {
+      name,
+      email,
+      vehicleType,
+      vehicleName: vehicleName || (vehicleType === 'car' ? 'Mobil Listrik' : 'Motor Listrik'),
+      avatar: name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2) || 'U',
+    };
+    localStorage.setItem('aerocharge_user', JSON.stringify(userData));
     router.push('/home');
   };
 
@@ -155,6 +164,19 @@ export default function SignupPage() {
                 </span>
               </button>
             </div>
+
+            {vehicleType && (
+              <div className="mb-6 animate-fade-in">
+                <label className="block text-xs font-medium text-on-surface-variant mb-2 ml-1">Nama Kendaraan (Opsional)</label>
+                <input
+                  type="text"
+                  placeholder={vehicleType === 'car' ? 'Contoh: Hyundai Ioniq 5' : 'Contoh: Alva One'}
+                  value={vehicleName}
+                  onChange={(e) => setVehicleName(e.target.value)}
+                  className="w-full glass-input px-5 py-3.5 text-sm placeholder-outline"
+                />
+              </div>
+            )}
 
             <button
               onClick={handleContinue}

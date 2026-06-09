@@ -1,11 +1,25 @@
 'use client';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import AppShell from '@/components/AppShell';
 import GlassCard from '@/components/GlassCard';
-import { user } from '@/lib/data';
+import { user as defaultUser } from '@/lib/data';
 
 export default function ProfilePage() {
   const router = useRouter();
+  const [userData, setUserData] = useState(defaultUser);
+  const [vehicleName, setVehicleName] = useState('Hyundai Ioniq 5');
+
+  useEffect(() => {
+    const saved = localStorage.getItem('aerocharge_user');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      setUserData(prev => ({ ...prev, ...parsed }));
+      if (parsed.vehicleName) {
+        setVehicleName(parsed.vehicleName);
+      }
+    }
+  }, []);
 
   return (
     <AppShell showBack={true} title="Profil Saya" showBottomNav={false} showAvatar={false}>
@@ -13,13 +27,13 @@ export default function ProfilePage() {
         {/* User Info Header */}
         <div className="flex flex-col items-center animate-fade-in pt-4">
           <div className="w-24 h-24 rounded-full bg-emerald-wind/10 flex items-center justify-center text-3xl font-bold text-emerald-wind border-2 border-emerald-wind/30 mb-4 neon-box">
-            {user.avatar}
+            {userData.avatar}
           </div>
-          <h2 className="text-2xl font-semibold text-on-surface">{user.name}</h2>
-          <p className="text-sm text-on-surface-variant mt-1">{user.email}</p>
+          <h2 className="text-2xl font-semibold text-on-surface">{userData.name}</h2>
+          <p className="text-sm text-on-surface-variant mt-1">{userData.email}</p>
           <div className="flex items-center gap-2 mt-3 px-4 py-1.5 rounded-full bg-surface-highest border border-white/5">
             <span className="w-2 h-2 rounded-full bg-emerald-wind animate-pulse-dot" />
-            <span className="text-xs text-on-surface-variant">{user.location}</span>
+            <span className="text-xs text-on-surface-variant">{userData.location}</span>
           </div>
         </div>
 
@@ -27,7 +41,7 @@ export default function ProfilePage() {
         <div className="space-y-3 animate-slide-up" style={{ animationDelay: '0.1s' }}>
           <h3 className="text-sm font-medium text-on-surface-variant mb-2 px-1 mt-6">Akun & Pengaturan</h3>
           {[
-            { icon: '🚗', title: 'Kendaraan Saya', desc: 'Hyundai Ioniq 5', action: () => {} },
+            { icon: '🚗', title: 'Kendaraan Saya', desc: vehicleName, action: () => {} },
             { icon: '💳', title: 'Metode Pembayaran', desc: 'GoPay terhubung', action: () => {} },
             { icon: '🔔', title: 'Notifikasi', desc: 'Push & Email aktif', action: () => {} },
             { icon: '🛡️', title: 'Keamanan', desc: 'Ubah password & PIN', action: () => {} },
