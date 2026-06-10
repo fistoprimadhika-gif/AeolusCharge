@@ -2,15 +2,16 @@
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { getSession } from '@/lib/auth';
 
 export default function TopBar({ showBack = false, title, leftContent, rightContent, showAvatar = true }) {
   const router = useRouter();
-  const [avatar, setAvatar] = useState('AR');
+  const [avatar, setAvatar] = useState('');
 
   useEffect(() => {
-    const saved = localStorage.getItem('aerocharge_user');
-    if (saved) {
-      setAvatar(JSON.parse(saved).avatar || 'U');
+    const session = getSession();
+    if (session) {
+      setAvatar(session.avatar || 'U');
     }
   }, []);
 

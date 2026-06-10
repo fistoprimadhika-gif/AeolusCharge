@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { registerUser } from '@/lib/auth';
 
 export default function SignupPage() {
   const router = useRouter();
@@ -11,23 +12,46 @@ export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [vehicleType, setVehicleType] = useState(null);
   const [vehicleName, setVehicleName] = useState('');
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState(false);
 
   const handleSignup = (e) => {
     e.preventDefault();
+    setError('');
     setStep(2);
   };
 
   const handleContinue = () => {
-    const userData = {
-      name,
-      email,
-      vehicleType,
-      vehicleName: vehicleName || (vehicleType === 'car' ? 'Mobil Listrik' : 'Motor Listrik'),
-      avatar: name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2) || 'U',
-    };
-    localStorage.setItem('aerocharge_user', JSON.stringify(userData));
-    router.push('/home');
+    setError('');
+    const result = registerUser({ name, email, password, vehicleType, vehicleName });
+
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
+
+    setSuccess(true);
+    setTimeout(() => {
+      router.push('/login');
+    }, 2000);
   };
+
+  if (success) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center px-5 relative">
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full bg-emerald-wind/10 blur-3xl pointer-events-none" />
+        <div className="animate-slide-up text-center space-y-4 relative z-10">
+          <div className="w-20 h-20 rounded-full bg-emerald-wind/20 flex items-center justify-center neon-glow mx-auto">
+            <span className="text-4xl">✅</span>
+          </div>
+          <h2 className="text-2xl font-bold text-on-surface">Pendaftaran Berhasil!</h2>
+          <p className="text-sm text-on-surface-variant leading-relaxed px-4">
+            Akun kamu telah dibuat. Kamu akan diarahkan ke halaman login…
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col items-center px-5 py-12 relative overflow-y-auto overflow-x-hidden">
@@ -39,7 +63,7 @@ export default function SignupPage() {
         <h1 className="text-3xl font-bold gradient-text">AeolusCharge</h1>
       </div>
 
-      {/* Step 1: Signup */}
+      {/* Step 1: Credentials */}
       <div className={`relative z-10 w-full max-w-md transition-all duration-500 shrink-0 ${step === 1 ? 'animate-fade-in' : ''}`}>
         {step >= 1 && (
           <div className="glass-card-gradient p-6 mb-6">
@@ -71,6 +95,7 @@ export default function SignupPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full glass-input px-5 py-3.5 text-sm placeholder-outline pr-12"
                   required
+                  minLength={6}
                 />
                 <button
                   type="button"
@@ -119,11 +144,17 @@ export default function SignupPage() {
           </div>
         )}
 
-        {/* Step 2: Vehicle Profile (Same as login for seamless onboarding) */}
+        {/* Step 2: Vehicle Profile */}
         {step === 2 && (
           <div className="glass-card-gradient p-6 animate-slide-up">
             <h2 className="text-xl font-semibold text-on-surface mb-1">Pilih Profil Kendaraan</h2>
             <p className="text-sm text-on-surface-variant mb-6 leading-relaxed">Optimalkan pengisian untuk kendaraanmu.</p>
+
+            {error && (
+              <div className="mb-4 p-3 rounded-xl bg-error/10 border border-error/30 text-error text-sm text-center animate-fade-in">
+                {error}
+              </div>
+            )}
 
             <div className="grid grid-cols-2 gap-4 mb-6">
               {/* EV Car */}
@@ -167,27 +198,28 @@ export default function SignupPage() {
 
             {vehicleType && (
               <div className="mb-6 animate-fade-in">
-                <label className="block text-xs font-medium text-on-surface-variant mb-2 ml-1">Nama Kendaraan (Opsional)</label>
+                <label className="block text-xs font-medium text-on-surface-variant mb-2 ml-1">Nama Kendaraan</label>
                 <input
                   type="text"
                   placeholder={vehicleType === 'car' ? 'Contoh: Hyundai Ioniq 5' : 'Contoh: Alva One'}
                   value={vehicleName}
                   onChange={(e) => setVehicleName(e.target.value)}
                   className="w-full glass-input px-5 py-3.5 text-sm placeholder-outline"
+                  required
                 />
               </div>
             )}
 
             <button
               onClick={handleContinue}
-              disabled={!vehicleType}
+              disabled={!vehicleType || !vehicleName.trim()}
               className={`w-full py-3.5 font-semibold rounded-xl haptic-press transition-all ${
-                vehicleType
+                vehicleType && vehicleName.trim()
                   ? 'bg-emerald-wind text-on-emerald neon-box hover:brightness-110'
                   : 'bg-surface-highest text-outline cursor-not-allowed'
               }`}
             >
-              Lanjutkan
+              Daftar Sekarang
             </button>
           </div>
         )}

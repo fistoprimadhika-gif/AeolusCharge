@@ -5,18 +5,27 @@ import AppShell from '@/components/AppShell';
 import GlassCard from '@/components/GlassCard';
 import StatusChip from '@/components/StatusChip';
 import { user as defaultUser, sessionHistory, stations, weeklyUsage, weeklyLabels } from '@/lib/data';
+import { getSession } from '@/lib/auth';
 
 export default function HomePage() {
   const router = useRouter();
-  const [userName, setUserName] = useState(defaultUser.name);
+  const [userName, setUserName] = useState('');
+  const [ready, setReady] = useState(false);
   const maxUsage = Math.max(...weeklyUsage);
 
   useEffect(() => {
-    const saved = localStorage.getItem('aerocharge_user');
-    if (saved) {
-      setUserName(JSON.parse(saved).name || defaultUser.name);
+    const session = getSession();
+    if (!session) {
+      router.replace('/login');
+      return;
     }
-  }, []);
+    setUserName(session.name || defaultUser.name);
+    setReady(true);
+  }, [router]);
+
+  if (!ready) {
+    return <div className="min-h-screen flex items-center justify-center"><span className="text-on-surface-variant text-sm">Memuat…</span></div>;
+  }
 
   return (
     <AppShell>
